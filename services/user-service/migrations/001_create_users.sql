@@ -1,0 +1,2 @@
+-- Migration: Create users table
+-- TODO: Implement user table schema

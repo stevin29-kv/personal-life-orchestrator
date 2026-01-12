@@ -1,0 +1,2 @@
+-- Migration: Create habits table
+-- TODO: Implement habit table schema

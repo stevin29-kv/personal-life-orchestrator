@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package plo.user;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/user";
+
+import "proto/common/common.proto";
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (User);
+  rpc GetUser(GetUserRequest) returns (User);
+  rpc GetPreferences(GetPreferencesRequest) returns (UserPreferences);
+}
+
+message CreateUserRequest {
+  string email = 1;
+  string timezone = 2;
+}
+
+message GetUserRequest {
+  string user_id = 1;
+}
+
+message GetPreferencesRequest {
+  string user_id = 1;
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  string timezone = 3;
+}
+
+message WorkingHours {
+  int32 start_hour = 1; // 0–23
+  int32 end_hour = 2;   // 0–23
+}
+
+message NotificationPreference {
+  bool email = 1;
+  bool push = 2;
+  bool telegram = 3;
+  plo.common.TimeRange quiet_hours = 4;
+}
+
+message UserPreferences {
+  string user_id = 1;
+  WorkingHours working_hours = 2;
+  plo.common.EnergyLevel preferred_energy = 3;
+  NotificationPreference notifications = 4;
+}

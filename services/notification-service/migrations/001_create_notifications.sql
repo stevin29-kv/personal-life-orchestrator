@@ -1,0 +1,2 @@
+-- Migration: Create notifications table
+-- TODO: Implement notifications table schema

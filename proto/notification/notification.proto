@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package plo.notification;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/notification";
+
+import "proto/common/common.proto";
+
+service NotificationService {
+  rpc ScheduleReminder(ScheduleReminderRequest) returns (common.Empty);
+}
+
+message ScheduleReminderRequest {
+  string user_id = 1;
+  string source_id = 2; // task_id / habit_id
+  NotificationType type = 3;
+  int64 trigger_at_unix = 4;
+}
+
+enum NotificationType {
+  NOTIFICATION_UNSPECIFIED = 0;
+  TASK_DUE = 1;
+  HABIT_REMINDER = 2;
+  DAILY_SUMMARY = 3;
+}

@@ -1,0 +1,20 @@
+go 1.21
+
+use (
+	./gen/calendar
+	./gen/common
+	./gen/gateway
+	./gen/habit
+	./gen/notification
+	./gen/priority
+	./gen/task
+	./gen/user
+	./pkg
+	./services/calendar-service
+	./services/gateway-service
+	./services/habit-service
+	./services/notification-service
+	./services/priority-service
+	./services/task-service
+	./services/user-service
+)

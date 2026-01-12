@@ -1,0 +1,2 @@
+-- Migration: Create tasks table
+-- TODO: Implement task table schema

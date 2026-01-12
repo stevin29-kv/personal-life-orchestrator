@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package plo.habit;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/habit";
+
+import "proto/common/common.proto";
+
+service HabitService {
+  rpc CreateHabit(CreateHabitRequest) returns (Habit);
+  rpc LogHabit(LogHabitRequest) returns (common.Empty);
+  rpc GetHabitStats(GetHabitStatsRequest) returns (HabitStats);
+}
+
+message CreateHabitRequest {
+  string user_id = 1;
+  string name = 2;
+  common.EffortLevel effort = 3;
+  int32 target_per_week = 4;
+}
+
+message LogHabitRequest {
+  string habit_id = 1;
+  int64 date_unix = 2;
+  bool completed = 3;
+}
+
+message GetHabitStatsRequest {
+  string user_id = 1;
+}
+
+message Habit {
+  string id = 1;
+  string user_id = 2;
+  string name = 3;
+  common.EffortLevel effort = 4;
+}
+
+message HabitStats {
+  string habit_id = 1;
+  int32 current_streak = 2;
+  int32 missed_days = 3;
+}

@@ -1,0 +1,2 @@
+-- Migration: Create gateway tables
+-- TODO: Implement gateway table schema

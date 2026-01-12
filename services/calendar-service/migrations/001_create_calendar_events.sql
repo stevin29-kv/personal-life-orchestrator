@@ -1,0 +1,2 @@
+-- Migration: Create calendar_events table
+-- TODO: Implement calendar_events table schema

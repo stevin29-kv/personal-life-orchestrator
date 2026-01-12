@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package plo.priority;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/priority";
+
+import "proto/common/common.proto";
+
+service PriorityService {
+  rpc GetTodayPlan(GetTodayPlanRequest) returns (ActionPlan);
+  rpc GetNextAction(GetNextActionRequest) returns (Action);
+}
+
+message GetTodayPlanRequest {
+  string user_id = 1;
+}
+
+message GetNextActionRequest {
+  string user_id = 1;
+  common.EnergyLevel current_energy = 2;
+  int32 available_minutes = 3;
+}
+
+message Action {
+  string source_id = 1; // task_id / habit_id
+  ActionType type = 2;
+  string title = 3;
+  common.EffortLevel effort = 4;
+  int32 estimated_minutes = 5;
+  double score = 6;
+}
+
+message ActionPlan {
+  repeated Action actions = 1;
+}
+
+enum ActionType {
+  ACTION_UNSPECIFIED = 0;
+  TASK = 1;
+  HABIT = 2;
+  CHORE = 3;
+}

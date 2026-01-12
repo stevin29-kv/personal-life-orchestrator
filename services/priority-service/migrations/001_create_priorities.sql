@@ -1,0 +1,2 @@
+-- Migration: Create priorities table
+-- TODO: Implement priorities table schema

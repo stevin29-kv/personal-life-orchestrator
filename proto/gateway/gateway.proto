@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package plo.gateway;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/gateway";
+
+import "proto/priority/priority.proto";
+
+service GatewayService {
+  rpc GetTodayDashboard(GetTodayDashboardRequest) returns (GetTodayDashboardResponse);
+}
+
+message GetTodayDashboardRequest {
+  string user_id = 1;
+}
+
+message GetTodayDashboardResponse {
+  plo.priority.ActionPlan plan = 1;
+}

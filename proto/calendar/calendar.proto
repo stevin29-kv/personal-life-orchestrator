@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package plo.calendar;
+option go_package = "github.com/stevin29-kv/personal-life-orchestrator/gen/calendar";
+
+import "proto/common/common.proto";
+
+service CalendarService {
+  rpc CreateEvent(CreateEventRequest) returns (CalendarEvent);
+  rpc GetFreeSlots(GetFreeSlotsRequest) returns (FreeSlotList);
+}
+
+message CreateEventRequest {
+  string user_id = 1;
+  int64 start_unix = 2;
+  int64 end_unix = 3;
+  EventType type = 4;
+}
+
+message CalendarEvent {
+  string id = 1;
+  string user_id = 2;
+  int64 start_unix = 3;
+  int64 end_unix = 4;
+  EventType type = 5;
+}
+
+enum EventType {
+  EVENT_TYPE_UNSPECIFIED = 0;
+  MEETING = 1;
+  PERSONAL = 2;
+  BLOCKED = 3;
+}
+
+message GetFreeSlotsRequest {
+  string user_id = 1;
+  common.TimeRange window = 2;
+}
+
+message FreeSlot {
+  int64 start_unix = 1;
+  int64 end_unix = 2;
+}
+
+message FreeSlotList {
+  repeated FreeSlot slots = 1;
+}
