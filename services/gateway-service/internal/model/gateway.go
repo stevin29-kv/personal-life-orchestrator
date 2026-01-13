@@ -1,4 +1,4 @@
-package domain
+package model
 
 // Gateway represents the core gateway entity
 type Gateway struct {
@@ -6,4 +6,4 @@ type Gateway struct {
 	// TODO: Add gateway fields
 }
 
-// TODO: Add domain methods and validations
+// TODO: Add model methods and validations
