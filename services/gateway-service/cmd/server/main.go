@@ -25,9 +25,14 @@ func main() {
 
 	server := grpcutil.NewServer(logr)
 
+	gatewayController, err := controller.NewGatewayController()
+	if err != nil {
+		logr.Fatal("failed to create gateway controller", zap.Error(err))
+	}
+	
 	gatewaypb.RegisterGatewayServiceServer(
 		server,
-		controller.NewGatewayController(),
+		gatewayController,
 	)
 
 	logr.Info("gateway service running", zap.String("port", cfg.GRPC.Port))

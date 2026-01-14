@@ -3,19 +3,29 @@ package controller
 import (
 	"context"
 
+	"go.uber.org/zap"
+	"gorm.io/gorm"
+
 	commonpb "github.com/stevin29-kv/personal-life-orchestrator/gen/common"
 	habitpb "github.com/stevin29-kv/personal-life-orchestrator/gen/habit"
+	"github.com/stevin29-kv/personal-life-orchestrator/services/habit-service/internal/repository"
+	"github.com/stevin29-kv/personal-life-orchestrator/services/habit-service/internal/service"
 )
 
 // HabitController handles gRPC requests for habit operations
 type HabitController struct {
 	habitpb.UnimplementedHabitServiceServer
-	// TODO: Add service dependency
+	habitService service.HabitServiceInterface
 }
 
 // NewHabitController creates a new HabitController instance
-func NewHabitController() *HabitController {
-	return &HabitController{}
+func NewHabitController(db *gorm.DB, logger *zap.Logger) *HabitController {
+	repo := repository.NewHabitRepository(db, logger)
+	habitService := service.NewHabitService(repo)
+
+	return &HabitController{
+		habitService: habitService,
+	}
 }
 
 // CreateHabit creates a new habit

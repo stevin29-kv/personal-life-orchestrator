@@ -25,9 +25,14 @@ func main() {
 
 	server := grpcutil.NewServer(logr)
 
+	priorityController, err := controller.NewPriorityController()
+	if err != nil {
+		logr.Fatal("failed to create priority controller", zap.Error(err))
+	}
+
 	prioritypb.RegisterPriorityServiceServer(
 		server,
-		controller.NewPriorityController(),
+		priorityController,
 	)
 
 	logr.Info("priority service running", zap.String("port", cfg.GRPC.Port))

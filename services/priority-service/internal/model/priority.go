@@ -1,4 +1,4 @@
-package domain
+package model
 
 // Priority represents the core priority entity
 type Priority struct {
@@ -6,4 +6,4 @@ type Priority struct {
 	// TODO: Add priority fields
 }
 
-// TODO: Add domain methods and validations
+// TODO: Add model methods and validations
